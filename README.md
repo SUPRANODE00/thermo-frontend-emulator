@@ -22,6 +22,9 @@ python3 -m unittest discover -s tests -v
 ```
 Keep `thermo_frontend_emulator.py`, `thermo_ripple_profile.py`, `thermo_intent_training.py` in one folder. The two dependency modules were created as minimal compatible implementations from the emulator's usage, since no copies were supplied.
 
+## MATLAB Mobile layer (`matlab/`)
+Simulated detection/sync for phone/tablet: `thermo_detect_services.m` discovers PhysioD, Macro, Macro2+stim, Micro2, AnalogDigitalIO, and Summit in a fixed simulated registry (nothing probed); `thermo_sync_timestamps.m` aligns 7.5 kS/s macro with 30 kS/s micro/I/O timelines (exact 4:1, placeholder offset); `thermo_closed_loop_gate.m` is a fail-closed gate placeholder (fencing token → protocol limits, never sends a hardware command). Upload `matlab/` to MATLAB Drive, open `thermo_matlab_mobile_demo.m` in MATLAB Mobile, tap Run — no toolboxes required. See `matlab/README.md`. SIMULATED only; not wired to real hardware.
+
 ## Sponsor & recognition
 Sponsorship/recognition inquiries via GitHub Issues. No sponsor is claimed without written confirmation.
 

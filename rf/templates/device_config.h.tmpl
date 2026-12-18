@@ -1,0 +1,41 @@
+/* AUTO-TAILORED by scripts/auto_tailor.py — do not hand-edit.
+ * Device: $device (emulator substitute, SIMULATED data, NOT real hardware)
+ * Profile SHA-256: $profile_sha256
+ * RF: config only, transmission disabled. Region/channel/power are UNSET
+ * placeholders to be supplied from measured/licensed values.
+ * external_actions_enabled=false. Does not validate clinical safety. */
+#ifndef THERMO_${slug_upper}_CONFIG_H
+#define THERMO_${slug_upper}_CONFIG_H
+
+#define THERMO_DEVICE_NAME          "$device"
+#define THERMO_CHANNELS             $channels
+#define THERMO_DIFFERENTIAL         $differential
+#define THERMO_SAMPLE_RATE_HZ       $sample_rate_hz
+#define THERMO_BAND_LOW_HZ          $band_low_hz
+#define THERMO_BAND_HIGH_HZ         $band_high_hz
+#define THERMO_ADC_BITS             $adc_bits
+#define THERMO_DEFAULT_GAIN         $default_gain
+#define THERMO_CMRR_DB              $cmrr_db
+#define THERMO_INPUT_IMPEDANCE_OHM  ${input_impedance_ohm}LL
+
+#define THERMO_STIM_CAPABLE         $stim_capable
+#define THERMO_STIM_MIN_UA          $stim_min_ua
+#define THERMO_STIM_MAX_MA          $stim_max_ma
+#define THERMO_STIM_MIN_PW_US       $stim_min_pw_us
+#define THERMO_STIM_MAX_FREQ_HZ     $stim_max_freq_hz
+#define THERMO_COMPLIANCE_MIN_V     $compliance_min_v
+#define THERMO_COMPLIANCE_MAX_V     $compliance_max_v
+
+/* RF link profile — placeholders, no transmission. */
+#define THERMO_RF_REGION            "$rf_region"
+#define THERMO_RF_CHANNEL_PLAN      "$rf_channel_plan"
+#define THERMO_RF_TX_POWER_CAP_DBM  "$rf_tx_power_cap_dbm"
+#define THERMO_RF_DUTY_CYCLE_MAX_PCT $rf_duty_cycle_max_pct
+#define THERMO_RF_TX_ENABLED        $rf_tx_enabled
+#define THERMO_RF_LINK_MODE         "$rf_link_mode"
+
+#define THERMO_DATA_STATE_SIMULATED 1
+#define THERMO_EXTERNAL_ACTIONS_ENABLED 0
+#define THERMO_IS_REAL_HARDWARE     0
+
+#endif /* THERMO_${slug_upper}_CONFIG_H */

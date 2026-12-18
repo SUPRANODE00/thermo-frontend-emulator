@@ -42,6 +42,9 @@ Device-substitute detection/sync for phone/tablet (SIMULATED data): `thermo_dete
 ## Essentials Global Field Services
 Replicated endpoint-hardware/wetware emulator retainment registry (`field_services.py`): global symbolic service nodes, retention policies, health checks, service-potential scoring, hash-chained audit. SIMULATED, no tracking/hardware/network. See `FIELD_SERVICES.md`.
 
+## Auto-tailoring RF embedded scripts + GitHub Actions
+`scripts/auto_tailor.py` tailors embedded config per device (C header / Python / JSON in `rf/generated/`, from `rf/templates/`; `--check` drift gate). RF is config-only: `tx_enabled=false`, region/channel/power UNSET placeholders, nothing transmitted; completed embedded stub in `rf/embedded/` (framing + CRC-8, transmit always disabled). GitHub Actions pack (CI/Pages/Release/CodeQL) prepared in `docs/workflows/` — App cannot push `.github/workflows/*`, install steps there. See `AUTO_TAILOR.md`.
+
 ## Sponsor & recognition
 Sponsorship/recognition inquiries via GitHub Issues. No sponsor is claimed without written confirmation.
 

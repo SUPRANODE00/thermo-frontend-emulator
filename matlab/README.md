@@ -37,3 +37,5 @@ Detection is a fixed substitute registry, not a bus scan; synchronization is
 arithmetic on nominal rates, not a measured clock; the gate cannot deliver
 stimulation. Real Ripple hardware is controlled only through Ripple's own
 software and approvals — this substitute layer must not be wired to it as-is; it replaces the device in software only.
+
+- `thermo_field_services.m` — Essentials Global Field Services snapshot (SIMULATED replicated endpoint retainment, service potentials).

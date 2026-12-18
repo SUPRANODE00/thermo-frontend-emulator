@@ -39,6 +39,9 @@ Keep `device_substitute.py`, `thermo_frontend_emulator.py`, `thermo_ripple_profi
 ## MATLAB Mobile layer (`matlab/`)
 Device-substitute detection/sync for phone/tablet (SIMULATED data): `thermo_detect_services.m` discovers PhysioD, Macro, Macro2+stim, Micro2, AnalogDigitalIO, and Summit in a fixed simulated registry (nothing probed); `thermo_sync_timestamps.m` aligns 7.5 kS/s macro with 30 kS/s micro/I/O timelines (exact 4:1, placeholder offset); `thermo_closed_loop_gate.m` is a fail-closed gate placeholder (fencing token → protocol limits, never sends a hardware command). Upload `matlab/` to MATLAB Drive, open `thermo_matlab_mobile_demo.m` in MATLAB Mobile, tap Run — no toolboxes required. See `matlab/README.md`. Substitute only; not wired to real hardware, no hardware commands sent.
 
+## Essentials Global Field Services
+Replicated endpoint-hardware/wetware emulator retainment registry (`field_services.py`): global symbolic service nodes, retention policies, health checks, service-potential scoring, hash-chained audit. SIMULATED, no tracking/hardware/network. See `FIELD_SERVICES.md`.
+
 ## Sponsor & recognition
 Sponsorship/recognition inquiries via GitHub Issues. No sponsor is claimed without written confirmation.
 

@@ -1,0 +1,28 @@
+# Thermo Front-End Emulator — PhysioD · Macro · Macro2+stim
+
+**By Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT · SIMULATED development aid — does NOT validate clinical safety · `external_actions_enabled=false`**
+
+Browser simulator: https://supranode00.github.io/thermo-frontend-emulator/
+
+## Front ends
+- **PhysioD** — 16 true-differential channels, 24-bit, 0.022 µV/bit at gain 24 (±0.1875 V; gain 1 → ±2 V), 7.5 kHz, DC–2 kHz single-pole model, 110 dB CMRR (1 V common-mode → ~3.16 µV), ~1 µVrms noise, 1 GΩ input source-impedance loss, lead-off rails the channel (counted explicitly as saturation). Synthetic ECG/respiration/EMG; self-test recovers 5 beats from 5 s of 60 bpm ECG.
+- **Macro** — 32 channels, single reference, same recording chain; any stimulation call is refused (no stim hardware).
+- **Macro2+stim** — stimulation on any/all 32 channels with hardware limits enforced: 1 µA–15 mA, pulse width ≥1 µs, ≤15 kHz, compliance 9–30 V, pulse must fit in period. Reports compliance limiting (10 mA into 5 kΩ at 30 V → 6 mA delivered), charge per phase, net charge, stim artifact, and "exhausting" recovery shortening (self-test: 63.7 ms → 3.5 ms).
+
+## Safety layering
+`deliver()` can sit behind `StimGate` (`thermo_ripple_profile.py`): protocol limits + node-lock fencing token (`thermo_intent_training.py`) are checked before hardware limits. Over-limit and stale-token requests are blocked in the self-test. `run_closed_loop()` maps thermo intents to stim trains through that gate. **Protocol limits in tests are placeholders, not recommendations.**
+
+## Assumptions (parameters — replace with measured values)
+PhysioD gain-to-range mapping taken from Macro page; single-pole 2 kHz filter; 10 kΩ resistive electrode load; artifact decay tau and five exhaust settings are placeholders (page gives no resistor values).
+
+## Run
+```bash
+python3 thermo_frontend_emulator.py --selftest
+python3 -m unittest discover -s tests -v
+```
+Keep `thermo_frontend_emulator.py`, `thermo_ripple_profile.py`, `thermo_intent_training.py` in one folder. The two dependency modules were created as minimal compatible implementations from the emulator's usage, since no copies were supplied.
+
+## Sponsor & recognition
+Sponsorship/recognition inquiries via GitHub Issues. No sponsor is claimed without written confirmation.
+
+MIT License. Attribution: Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT.

@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thermo Front-End Emulator — PhysioD · Macro · Macro2+stim (SIMULATED)</title>
+<title>Thermo Front-End Device Emulator Substitute — PhysioD · Macro · Macro2+stim (SIMULATED data)</title>
 <style>body{background:#07080c;color:#dce3f0;font-family:ui-monospace,monospace;margin:0;padding:20px}h1{color:#22d3ee}.badge{color:#f59e0b;border:1px solid #f59e0b;padding:3px 8px;border-radius:4px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.card{background:#0f121a;border:1px solid #252b3b;border-radius:8px;padding:14px}label{display:block;margin:8px 0 2px;color:#8892a8}input,select{width:100%;padding:7px;background:#07080c;color:#dce3f0;border:1px solid #252b3b}button{margin-top:12px;padding:9px 14px;background:#a855f7;color:#fff;border:0;border-radius:6px;cursor:pointer}pre{white-space:pre-wrap;color:#22d3ee}canvas{width:100%;height:140px;background:#07080c;border:1px solid #252b3b}</style></head><body>
-<h1>Thermo Front-End Emulator</h1><p><span class="badge">SIMULATED · DEVELOPMENT AID · NOT CLINICAL SAFETY VALIDATION</span></p>
-<p>PhysioD (16 differential) · Macro (32, record-only) · Macro2+stim (32 + stimulation). By Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT. external_actions_enabled=false — nothing leaves this page.</p>
+<h1>Thermo Front-End Device Emulator — Substitute</h1><p><span class="badge">DEVICE SUBSTITUTE · SIMULATED DATA · NOT REAL HARDWARE · NOT CLINICAL SAFETY VALIDATION</span></p>
+<p>Drop-in replacement for the real front ends: PhysioD (16 differential) · Macro (32, record-only) · Macro2+stim (32 + stimulation). Same interface, SIMULATED data, no hardware commands. By Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT. external_actions_enabled=false — nothing leaves this page.</p>
 <div class="grid">
 <div class="card"><h2>Recording chain</h2><p>24-bit · 0.022 µV/bit @ gain 24 (±0.1875 V) · gain 1 → ±2 V · 7.5 kHz · DC–2 kHz · CMRR 110 dB (1 V CM → 3.16 µV) · ~1 µVrms · 1 GΩ input · lead-off rails + counted.</p><canvas id="ecg" width="600" height="140"></canvas><p>Synthetic 60 bpm ECG — self-test recovers 5 beats / 5 s.</p></div>
 <div class="card"><h2>Macro2+stim checker</h2>
@@ -13,8 +13,8 @@
 <label>Compliance V (9–30)</label><input id="comp" type="number" value="30">
 <label>Load Ω</label><input id="load" type="number" value="5000">
 <label>Exhausting</label><select id="ex"><option value="">off (~63.7 ms recovery)</option><option value="0">setting 0 (~3.5 ms)</option></select>
-<button onclick="check()">Deliver (simulated)</button><pre id="out"></pre></div>
-<div class="card"><h2>Safety layering</h2><p>StimGate protocol limits + node-lock fencing token checked <b>before</b> hardware limits. Over-limit and stale-token requests blocked. Protocol limits in tests are placeholders, not recommendations.</p><p>Assumptions: PhysioD gain mapping from Macro, single-pole 2 kHz, 10 kΩ load, placeholder artifact/exhaust taus — replace with measured values.</p><p><a style="color:#22d3ee" href="https://github.com/SUPRANODE00/thermo-frontend-emulator">Repository</a> · <code>python3 thermo_frontend_emulator.py --selftest</code></p></div>
+<button onclick="check()">Deliver via substitute (SIMULATED)</button><pre id="out"></pre></div>
+<div class="card"><h2>Device-substitute interface</h2><p><code>from device_substitute import open_device</code> — <code>connect / status / acquire / deliver / disconnect</code> behind the same call sites a real device would use. <code>is_real_hardware=false</code>, data_state SIMULATED.</p><h2>Safety layering</h2><p>StimGate protocol limits + node-lock fencing token checked <b>before</b> hardware limits. Over-limit and stale-token requests blocked. Protocol limits in tests are placeholders, not recommendations.</p><p>Assumptions: PhysioD gain mapping from Macro, single-pole 2 kHz, 10 kΩ load, placeholder artifact/exhaust taus — replace with measured values.</p><p><a style="color:#22d3ee" href="https://github.com/SUPRANODE00/thermo-frontend-emulator">Repository</a> · <code>python3 thermo_frontend_emulator.py --selftest</code></p></div>
 </div><script>
 const c=document.getElementById('ecg'),x=c.getContext('2d');x.strokeStyle='#22d3ee';x.beginPath();
 for(let i=0;i<600;i++){let t=i/600*5,ph=t%1,v=Math.exp(-0.5*((ph-0.2)/0.012)**2);let y=120-v*100;i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke();
@@ -26,5 +26,5 @@ if(!(f>0&&f<=15000)){out.textContent='HARDWARE LIMIT: frequency <= 15 kHz';retur
 if(2*pw>1e6/f){out.textContent='HARDWARE LIMIT: biphasic pulse does not fit in period';return}
 if(!(comp>=9&&comp<=30)){out.textContent='CONFIG: compliance must be 9..30 V';return}
 let del=Math.min(amp,comp/load*1e6);
-out.textContent='SIMULATED delivery\ndelivered: '+del.toFixed(1)+' µA'+(del<amp?' (COMPLIANCE LIMITED)':'')+'\ncharge/phase: '+(del*pw/1000).toFixed(1)+' nC\nnet charge (biphasic): 0 nC';}
+out.textContent='SUBSTITUTE delivery (SIMULATED data, no hardware command)\ndelivered: '+del.toFixed(1)+' µA'+(del<amp?' (COMPLIANCE LIMITED)':'')+'\ncharge/phase: '+(del*pw/1000).toFixed(1)+' nC\nnet charge (biphasic): 0 nC';}
 </script></body></html>

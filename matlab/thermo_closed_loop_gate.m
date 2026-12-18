@@ -1,6 +1,6 @@
 function decision = thermo_closed_loop_gate(request, limits, token, expected_token)
 %THERMO_CLOSED_LOOP_GATE Closed-loop stimulation gate (PLACEHOLDER).
-%   SIMULATED development aid only. This gate NEVER commands hardware:
+%   Device substitute only, SIMULATED data. This gate NEVER commands hardware:
 %   external_actions_enabled is false and every decision is returned
 %   for inspection/logging only. It mirrors the Python StimGate order:
 %   node-lock fencing token first, then protocol limits, and only then
@@ -39,7 +39,7 @@ function decision = thermo_closed_loop_gate(request, limits, token, expected_tok
         decision.reason = 'DENIED: duration over placeholder protocol limit';
     else
         % Even an in-limit, correctly fenced request only yields a
-        % simulated decision. Delivery stays in the Python emulator.
+        % substitute decision (SIMULATED data). Delivery stays in the Python device substitute.
         decision.allowed = true;
         decision.reason = 'SIMULATED-ALLOW: no hardware command sent';
     end

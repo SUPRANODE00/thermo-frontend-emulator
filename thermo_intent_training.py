@@ -1,4 +1,4 @@
-"""Minimal compatible NodeLock (SIMULATED dev aid).
+"""Minimal compatible NodeLock (device substitute, SIMULATED data).
 
 Created because thermo_frontend_emulator.py imports it and no copy was supplied.
 Fencing tokens increase monotonically per node; only the latest token verifies,

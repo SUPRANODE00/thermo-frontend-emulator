@@ -1,5 +1,5 @@
 """
-EXPLORER FRONT-END EMULATORS: PhysioD, Macro, Macro2+stim
+EXPLORER FRONT-END DEVICE EMULATORS (SUBSTITUTES): PhysioD, Macro, Macro2+stim
 ==========================================================
 Run: python thermo_frontend_emulator.py --selftest | python thermo_frontend_emulator.py
 
@@ -21,7 +21,8 @@ ASSUMPTIONS (the pages do not specify; all are constructor parameters)
     measured values for your electrodes/hardware.
   * Channels not passed to acquire() keep stale filter state (fine for emulation).
 
-Development aid only. It does not validate clinical safety. Protocol limits come from your
+Real-device emulator substitute: drop-in replacement API (see device_substitute.py),
+SIMULATED data, not real hardware, no hardware commands. Does not validate clinical safety. Protocol limits come from your
 approved protocol via StimGate (thermo_ripple_profile.py), which sits in front of deliver().
 """
 import math, random, sys
@@ -272,7 +273,7 @@ def selftest():
     res = run_closed_loop(fe, ["HOLD", "COOL", "HEAT", "COOL"], {"COOL": ok_t, "HEAT": ok_t},
                           gate, lock, "N1", tok)
     assert res == {"delivered": 3, "blocked": 0, "no_action": 1}, res
-    print("FRONT-END EMULATOR CHECKS PASSED", {"recovery_ms": [round(x, 1) for x in times], "loop": res})
+    print("FRONT-END DEVICE-SUBSTITUTE EMULATOR CHECKS PASSED", {"recovery_ms": [round(x, 1) for x in times], "loop": res})
 
 
 if __name__ == "__main__":

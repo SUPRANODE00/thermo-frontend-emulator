@@ -1,4 +1,4 @@
-"""Minimal compatible StimGate profile module (SIMULATED dev aid).
+"""Minimal compatible StimGate profile module (device substitute, SIMULATED data).
 
 Created because thermo_frontend_emulator.py imports it and no copy was supplied.
 Protocol limits are caller-supplied placeholders, NOT recommendations and NOT

@@ -1,6 +1,6 @@
 function services = thermo_detect_services()
-%THERMO_DETECT_SERVICES Simulated service discovery (MATLAB Mobile safe).
-%   SIMULATED development aid only. No hardware is probed, no network
+%THERMO_DETECT_SERVICES Device-substitute service discovery (SIMULATED data) (MATLAB Mobile safe).
+%   Device substitute only, SIMULATED data. No hardware is probed, no network
 %   call is made, and nothing here validates clinical safety.
 %   external_actions_enabled = false.
 %
@@ -22,7 +22,7 @@ function services = thermo_detect_services()
     services(end+1) = mk('AnalogDigitalIO','io_sync',    8, 30000, false);
     services(end+1) = mk('Summit',         'processor',  0, 30000, false);
 
-    fprintf('[SIMULATED] Discovered %d services (no hardware probed)\n', numel(services));
+    fprintf('[SIMULATED] Discovered %d services (substitute registry, no hardware probed)\n', numel(services));
     for i = 1:numel(services)
         s = services(i);
         fprintf('  %-16s %-10s ch=%2d fs=%5d Hz stim=%d %s\n', ...
